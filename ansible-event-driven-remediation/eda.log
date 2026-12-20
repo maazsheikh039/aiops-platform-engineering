@@ -1,0 +1,83 @@
+nohup: ignoring input
+2026-12-20 15:18:55,682 - ansible_rulebook.app - INFO - Starting sources
+2026-12-20 15:18:55,682 - ansible_rulebook.app - INFO - Starting rules
+2026-12-20 15:18:55,683 - drools.ruleset - INFO - Using jar: /home/ubuntu/venvs/ansible2/lib/python3.12/site-packages/drools/jars/drools-ansible-rulebook-integration-runtime-1.0.7-SNAPSHOT.jar
+2026-12-20 15:18:57 025 [main] INFO org.drools.ansible.rulebook.integration.api.rulesengine.AbstractRulesEvaluator - Start automatic pseudo clock with a tick every 100 milliseconds
+2026-12-20 15:18:57,075 - ansible_rulebook.engine - INFO - load source ansible.eda.alertmanager
+2026-12-20 15:18:57,523 - ansible_rulebook.engine - INFO - loading source filter eda.builtin.insert_meta_info
+2026-12-20 15:18:57,925 - ansible_rulebook.engine - INFO - Waiting for all ruleset tasks to end
+2026-12-20 15:18:57,926 - ansible_rulebook.rule_set_runner - INFO - Waiting for actions on events from Webapp self-healing from Alertmanager
+2026-12-20 15:18:57,926 - ansible_rulebook.rule_set_runner - INFO - Waiting for events, ruleset: Webapp self-healing from Alertmanager
+2026-12-20 15:18:57 927 [drools-async-evaluator-thread] INFO org.drools.ansible.rulebook.integration.api.io.RuleExecutorChannel - Async channel connected
+2026-12-20 15:19:04 715 [main] INFO org.drools.ansible.rulebook.integration.api.rulesengine.MemoryMonitorUtil - Memory occupation threshold set to 90%
+2026-12-20 15:19:04 715 [main] INFO org.drools.ansible.rulebook.integration.api.rulesengine.MemoryMonitorUtil - Memory check event count threshold set to 64
+2026-12-20 15:19:04 715 [main] INFO org.drools.ansible.rulebook.integration.api.rulesengine.MemoryMonitorUtil - Exit above memory occupation threshold set to false
+2026-12-20 15:19:04,738 - aiohttp.access - INFO - 172.19.0.2 [20/Dec/2026:15:19:04 +0000] "POST /endpoint HTTP/1.1" 202 167 "-" "Alertmanager/0.27.0"
+2026-12-20 15:19:04,789 - aiohttp.access - INFO - 172.19.0.2 [20/Dec/2026:15:19:04 +0000] "POST /endpoint HTTP/1.1" 202 167 "-" "Alertmanager/0.27.0"
+[1;35m[WARNING]:  * Failed to parse /tmp/edaa31sfgi_/inventory/aiops.docker.yml with[0m
+[1;35mansible_collections.community.docker.plugins.inventory.docker_containers[0m
+[1;35mplugin: Invalid type for configuration option plugin_type: inventory plugin:[0m
+[1;35mansible_collections.community.docker.plugins.inventory.docker_containers[0m
+[1;35msetting: filters (from Direct): Invalid type provided for "list": {'include':[0m
+[1;35m"docker_config.Labels['com.aiops.lab'] | default('') == 'ansible2'", 'exclude':[0m
+[1;35mTrue}[0m
+[1;35m[WARNING]:  * Failed to parse /tmp/edaa31sfgi_/inventory/aiops.docker.yml with[0m
+[1;35mauto plugin: Invalid type for configuration option plugin_type: inventory[0m
+[1;35mplugin:[0m
+[1;35mansible_collections.community.docker.plugins.inventory.docker_containers[0m
+[1;35msetting: filters (from Direct): Invalid type provided for "list": {'include':[0m
+[1;35m"docker_config.Labels['com.aiops.lab'] | default('') == 'ansible2'", 'exclude':[0m
+[1;35mTrue}[0m
+[1;35m[WARNING]:  * Failed to parse /tmp/edaa31sfgi_/inventory/aiops.docker.yml with[0m
+[1;35myaml plugin: Plugin configuration YAML file, not YAML inventory[0m
+[1;35m[WARNING]:  * Failed to parse /tmp/edaa31sfgi_/inventory/aiops.docker.yml with[0m
+[1;35mini plugin: Invalid host pattern 'plugin:' supplied, ending in ':' is not[0m
+[1;35mallowed, this character is reserved to provide a port.[0m
+[1;35m[WARNING]: Unable to parse /tmp/edaa31sfgi_/inventory/aiops.docker.yml as an[0m
+[1;35minventory source[0m
+[1;35m[WARNING]: Unable to parse /tmp/edaa31sfgi_/inventory as an inventory source[0m
+[1;35m[WARNING]: No inventory was parsed, only implicit localhost is available[0m
+[1;35m[WARNING]: provided hosts list is empty, only localhost is available. Note that[0m
+[1;35mthe implicit localhost does not match 'all'[0m
+[1;35m[WARNING]: Could not match supplied host pattern, ignoring: web2[0m
+
+PLAY [Remediate webapp outage] *************************************************
+[0;36mskipping: no hosts matched[0m
+
+PLAY RECAP *********************************************************************
+[1;35m[WARNING]:  * Failed to parse /tmp/eda4r_j4esu/inventory/aiops.docker.yml with[0m
+[1;35mansible_collections.community.docker.plugins.inventory.docker_containers[0m
+[1;35mplugin: Invalid type for configuration option plugin_type: inventory plugin:[0m
+[1;35mansible_collections.community.docker.plugins.inventory.docker_containers[0m
+[1;35msetting: filters (from Direct): Invalid type provided for "list": {'include':[0m
+[1;35m"docker_config.Labels['com.aiops.lab'] | default('') == 'ansible2'", 'exclude':[0m
+[1;35mTrue}[0m
+[1;35m[WARNING]:  * Failed to parse /tmp/eda4r_j4esu/inventory/aiops.docker.yml with[0m
+[1;35mauto plugin: Invalid type for configuration option plugin_type: inventory[0m
+[1;35mplugin:[0m
+[1;35mansible_collections.community.docker.plugins.inventory.docker_containers[0m
+[1;35msetting: filters (from Direct): Invalid type provided for "list": {'include':[0m
+[1;35m"docker_config.Labels['com.aiops.lab'] | default('') == 'ansible2'", 'exclude':[0m
+[1;35mTrue}[0m
+[1;35m[WARNING]:  * Failed to parse /tmp/eda4r_j4esu/inventory/aiops.docker.yml with[0m
+[1;35myaml plugin: Plugin configuration YAML file, not YAML inventory[0m
+[1;35m[WARNING]:  * Failed to parse /tmp/eda4r_j4esu/inventory/aiops.docker.yml with[0m
+[1;35mini plugin: Invalid host pattern 'plugin:' supplied, ending in ':' is not[0m
+[1;35mallowed, this character is reserved to provide a port.[0m
+[1;35m[WARNING]: Unable to parse /tmp/eda4r_j4esu/inventory/aiops.docker.yml as an[0m
+[1;35minventory source[0m
+[1;35m[WARNING]: Unable to parse /tmp/eda4r_j4esu/inventory as an inventory source[0m
+[1;35m[WARNING]: No inventory was parsed, only implicit localhost is available[0m
+[1;35m[WARNING]: provided hosts list is empty, only localhost is available. Note that[0m
+[1;35mthe implicit localhost does not match 'all'[0m
+[1;35m[WARNING]: Could not match supplied host pattern, ignoring: web1[0m
+
+PLAY [Remediate webapp outage] *************************************************
+[0;36mskipping: no hosts matched[0m
+
+PLAY RECAP *********************************************************************
+2026-12-20 15:19:34,743 - aiohttp.access - INFO - 172.19.0.2 [20/Dec/2026:15:19:34 +0000] "POST /endpoint HTTP/1.1" 202 167 "-" "Alertmanager/0.27.0"
+
+** 2026-12-20 15:19:34.749380 [debug] ******************************************
+RESOLVED WebappDown on web1
+********************************************************************************
