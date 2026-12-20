@@ -1,0 +1,40 @@
+artifact_path: model
+flavors:
+  lightgbm:
+    code: null
+    data: model.pkl
+    lgb_version: 4.5.0
+    model_class: lightgbm.sklearn.LGBMClassifier
+  python_function:
+    data: model.pkl
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.lightgbm
+    python_version: 3.12.3
+mlflow_version: 2.16.2
+model_size_bytes: 1255933
+model_uuid: 339d251ac1784981bda956bca0276719
+run_id: b0d8b376a54f4afabe49bf4d96535edd
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "value", "required": true}, {"type": "double",
+    "name": "lag_1", "required": true}, {"type": "double", "name": "lag_3", "required":
+    true}, {"type": "double", "name": "lag_6", "required": true}, {"type": "double",
+    "name": "lag_12", "required": true}, {"type": "double", "name": "diff_1", "required":
+    true}, {"type": "double", "name": "diff_12", "required": true}, {"type": "double",
+    "name": "roll_mean_12", "required": true}, {"type": "double", "name": "roll_std_12",
+    "required": true}, {"type": "double", "name": "roll_mean_36", "required": true},
+    {"type": "double", "name": "roll_std_36", "required": true}, {"type": "double",
+    "name": "roll_mean_288", "required": true}, {"type": "double", "name": "roll_std_288",
+    "required": true}, {"type": "double", "name": "zscore_288", "required": true},
+    {"type": "double", "name": "dev_from_mean_36", "required": true}, {"type": "double",
+    "name": "hour", "required": true}, {"type": "double", "name": "dayofweek", "required":
+    true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+utc_time_created: '2026-12-20 14:38:05.875931'
