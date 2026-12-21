@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: psa-probe
+  namespace: payments
+spec:
+  containers:
+    - name: probe
+      image: nginx:1.27
+      securityContext:
+        privileged: true

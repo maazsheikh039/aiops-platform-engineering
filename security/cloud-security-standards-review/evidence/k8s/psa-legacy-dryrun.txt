@@ -1,0 +1,3 @@
+Warning: existing pods in namespace "legacy" violate the new PodSecurity enforce level "restricted:latest"
+Warning: legacy-web-6bb55675f5-xvshx: privileged, allowPrivilegeEscalation != false, unrestricted capabilities, restricted volume types, runAsNonRoot != true, runAsUser=0, seccompProfile
+namespace/legacy labeled (server dry run)

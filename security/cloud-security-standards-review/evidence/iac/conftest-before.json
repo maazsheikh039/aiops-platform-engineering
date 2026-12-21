@@ -1,0 +1,42 @@
+[
+	{
+		"filename": "evidence/iac/tfplan-before.json",
+		"namespace": "main",
+		"successes": 0,
+		"failures": [
+			{
+				"msg": "[CCM CEK-03] [NIST SC-28] [CIS AWS 2.3.1] aws_db_instance.payments storage is not encrypted"
+			},
+			{
+				"msg": "[CCM DSP-04] [NIST CM-8] aws_db_instance.payments is missing mandatory tag 'data_classification'"
+			},
+			{
+				"msg": "[CCM DSP-04] [NIST CM-8] aws_ebs_volume.data is missing mandatory tag 'data_classification'"
+			},
+			{
+				"msg": "[CCM DSP-04] [NIST CM-8] aws_ebs_volume.data is missing mandatory tag 'owner'"
+			},
+			{
+				"msg": "[CCM DSP-04] [NIST CM-8] aws_s3_bucket.logs is missing mandatory tag 'data_classification'"
+			},
+			{
+				"msg": "[CCM DSP-04] [NIST CM-8] aws_s3_bucket.logs is missing mandatory tag 'owner'"
+			},
+			{
+				"msg": "[CCM DSP-04] [NIST CM-8] aws_security_group.web is missing mandatory tag 'data_classification'"
+			},
+			{
+				"msg": "[CCM DSP-04] [NIST CM-8] aws_security_group.web is missing mandatory tag 'owner'"
+			},
+			{
+				"msg": "[CCM IAM-05] [NIST AC-6] [CIS AWS 1.16] aws_iam_policy.app grants wildcard action \"*\""
+			},
+			{
+				"msg": "[CCM IVS-03] [NIST SC-7] [CIS AWS 2.3.3] aws_db_instance.payments is publicly accessible"
+			},
+			{
+				"msg": "[CCM IVS-03] [NIST SC-7] [CIS AWS 5.2] aws_security_group.web allows SSH from 0.0.0.0/0"
+			}
+		]
+	}
+]
