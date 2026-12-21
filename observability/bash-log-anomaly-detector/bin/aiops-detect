@@ -1,0 +1,188 @@
+#!/usr/bin/env bash
+# aiops-detect: log anomaly detection and alerting.
+# Exit codes: 0 = no anomalies, 1 = runtime error, 2 = anomalies detected,
+#             3 = missing dependency, 64 = usage error.
+set -Eeuo pipefail
+IFS=$'\n\t'
+SCRIPT_NAME="$(basename "$0")"
+LAB_ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+TMP_DIR=""
+
+for lib in "$LAB_ROOT"/lib/*.sh; do
+  if [[ -r "$lib" ]]; then
+    # shellcheck source=/dev/null
+    source "$lib"
+  fi
+done
+
+# shellcheck disable=SC2034
+set_defaults() {
+  SOURCE="file"
+  LOG_FILE="$LAB_ROOT/data/app.log"
+  CONTAINER="aiops-app"
+  JOURNAL_TAG="aiops-demo"
+  SINCE_MINUTES=10
+  Z_THRESHOLD=3
+  MIN_ERRORS=3
+  LATENCY_MS=500
+  OUTPUT_FORMAT="json"
+  DRY_RUN=0
+  PRINT_CONFIG=0
+  WEBHOOK_URL="http://127.0.0.1:8080/alert"
+  ALERT_RETRIES=3
+  STATE_DIR="$LAB_ROOT/state"
+  AIOPS_CONFIG="${AIOPS_CONFIG:-$LAB_ROOT/etc/aiops.conf}"
+}
+
+on_err() {
+  local rc=$? line="$1"
+  log ERROR "unexpected failure (exit $rc) at line $line: $BASH_COMMAND"
+}
+
+cleanup() {
+  if [[ -n "$TMP_DIR" && -d "$TMP_DIR" ]]; then
+    rm -rf "$TMP_DIR"
+  fi
+}
+
+trap cleanup EXIT
+trap 'on_err $LINENO' ERR
+
+usage() {
+  cat <<USAGE
+Usage: $SCRIPT_NAME [options]
+  -s SOURCE     log source: file | journal | docker (default: $SOURCE)
+  -f FILE       log file for source=file (default: $LOG_FILE)
+  -c NAME       container for source=docker (default: $CONTAINER)
+  -t TAG        syslog identifier for source=journal (default: $JOURNAL_TAG)
+  -m MINUTES    look-back window for journal/docker (default: $SINCE_MINUTES)
+  -z Z          z-score threshold for error spikes (default: $Z_THRESHOLD)
+  -e N          minimum errors in a minute to alert (default: $MIN_ERRORS)
+  -l MS         average latency threshold in ms (default: $LATENCY_MS)
+  -o FORMAT     output: json | tsv (default: $OUTPUT_FORMAT)
+  -n            dry run: detect but do not alert
+  -p            print effective configuration and exit
+  -h            show this help
+
+Precedence: built-in defaults < config file ($AIOPS_CONFIG) < command line.
+Exit codes: 0 ok, 1 error, 2 anomalies detected, 3 missing dependency, 64 usage error
+USAGE
+}
+
+usage_error() {
+  log ERROR "$*"
+  usage >&2
+  exit 64
+}
+
+need_fn() {
+  declare -F "$1" >/dev/null || die "function $1 not available yet (implemented in $2)"
+}
+
+load_config() {
+  if [[ -f "$AIOPS_CONFIG" ]]; then
+    # shellcheck source=/dev/null
+    source "$AIOPS_CONFIG"
+    log DEBUG "loaded config $AIOPS_CONFIG"
+  else
+    log DEBUG "no config file at $AIOPS_CONFIG, using defaults"
+  fi
+}
+
+parse_args() {
+  local opt
+  OPTIND=1
+  while getopts ":s:f:c:t:m:z:e:l:o:nph" opt; do
+    case "$opt" in
+      s) SOURCE="$OPTARG" ;;
+      f) LOG_FILE="$OPTARG" ;;
+      c) CONTAINER="$OPTARG" ;;
+      t) JOURNAL_TAG="$OPTARG" ;;
+      m) SINCE_MINUTES="$OPTARG" ;;
+      z) Z_THRESHOLD="$OPTARG" ;;
+      e) MIN_ERRORS="$OPTARG" ;;
+      l) LATENCY_MS="$OPTARG" ;;
+      o) OUTPUT_FORMAT="$OPTARG" ;;
+      n) DRY_RUN=1 ;;
+      p) PRINT_CONFIG=1 ;;
+      h) usage; exit 0 ;;
+      :) usage_error "option -$OPTARG requires an argument" ;;
+      \?) usage_error "unknown option -$OPTARG" ;;
+    esac
+  done
+  shift $((OPTIND - 1))
+  (($# == 0)) || usage_error "unexpected argument(s): $*"
+}
+
+validate_config() {
+  [[ "$SOURCE" =~ ^(file|journal|docker)$ ]] || usage_error "invalid source: $SOURCE"
+  [[ "$OUTPUT_FORMAT" =~ ^(json|tsv)$ ]] || usage_error "invalid output format: $OUTPUT_FORMAT"
+  [[ "$SINCE_MINUTES" =~ ^[0-9]+$ ]] || usage_error "-m must be an integer: $SINCE_MINUTES"
+  [[ "$MIN_ERRORS" =~ ^[0-9]+$ ]] || usage_error "-e must be an integer: $MIN_ERRORS"
+  [[ "$LATENCY_MS" =~ ^[0-9]+$ ]] || usage_error "-l must be an integer: $LATENCY_MS"
+  [[ "$ALERT_RETRIES" =~ ^[1-9][0-9]*$ ]] || usage_error "ALERT_RETRIES must be >= 1"
+  [[ "$Z_THRESHOLD" =~ ^[0-9]+([.][0-9]+)?$ ]] || usage_error "-z must be a positive number: $Z_THRESHOLD"
+}
+
+print_config() {
+  local v
+  for v in SOURCE LOG_FILE CONTAINER JOURNAL_TAG SINCE_MINUTES Z_THRESHOLD MIN_ERRORS \
+           LATENCY_MS OUTPUT_FORMAT DRY_RUN WEBHOOK_URL ALERT_RETRIES STATE_DIR AIOPS_CONFIG; do
+    printf '%s=%s\n' "$v" "${!v}"
+  done
+}
+
+render_output() {
+  local file="$1"
+  if [[ "$OUTPUT_FORMAT" == "tsv" ]]; then
+    printf 'minute\terrors\ttotal\tavg_latency_ms\tzscore\treasons\n'
+    cat "$file"
+  else
+    anomalies_to_json < "$file"
+  fi
+}
+
+main() {
+  set_defaults
+  load_config
+  parse_args "$@"
+  validate_config
+  if ((PRINT_CONFIG)); then
+    print_config
+    exit 0
+  fi
+  require_cmd awk sed grep sort jq date
+  need_fn normalize_logs "Task 3"
+  need_fn aggregate_minutes "Task 3"
+  need_fn detect_anomalies "Task 3"
+  need_fn anomalies_to_json "Task 3"
+  need_fn check_source "Task 4"
+  need_fn collect_logs "Task 4"
+  check_source
+  TMP_DIR="$(mktemp -d)"
+  collect_logs | normalize_logs > "$TMP_DIR/events.log"
+  local events count
+  events="$(wc -l < "$TMP_DIR/events.log")"
+  log INFO "source=$SOURCE events=$events"
+  aggregate_minutes < "$TMP_DIR/events.log" > "$TMP_DIR/minutes.tsv"
+  detect_anomalies < "$TMP_DIR/minutes.tsv" > "$TMP_DIR/anomalies.tsv"
+  count="$(wc -l < "$TMP_DIR/anomalies.tsv")"
+  render_output "$TMP_DIR/anomalies.tsv"
+  if ((count == 0)); then
+    log INFO "no anomalies detected"
+    exit 0
+  fi
+  log WARN "$count anomalous minute(s) detected"
+  if ((DRY_RUN)); then
+    log INFO "dry run: alerting skipped"
+  elif declare -F send_alerts >/dev/null; then
+    if ! send_alerts "$TMP_DIR/anomalies.tsv"; then
+      log WARN "some alerts could not be delivered and were spooled"
+    fi
+  else
+    log WARN "alerting not configured yet (Task 5)"
+  fi
+  exit 2
+}
+
+main "$@"
