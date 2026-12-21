@@ -1,0 +1,3 @@
+Q1. At 640: 80^2 + 40^2 + 20^2 = 8400 anchors/cells. At 320: 40^2 + 20^2 + 10^2 = 2100.
+Q2. 84 = 4 box values + 80 COCO classes. For 3 classes it becomes 4 + 3 = 7 -> (1, 7, 2100) at 320.
+Q3. The pretrained head lacks status_led/warning_sign/cable_tag outputs; backbone features transfer while the head is re-trained.
