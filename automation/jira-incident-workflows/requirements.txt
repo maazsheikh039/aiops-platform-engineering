@@ -1,0 +1,9 @@
+fastapi==0.110.0
+uvicorn==0.29.0
+requests==2.31.0
+urllib3==2.2.1
+jira==3.8.0
+pytest==8.1.1
+responses==0.25.0
+pandas==2.2.2
+numpy==1.26.4

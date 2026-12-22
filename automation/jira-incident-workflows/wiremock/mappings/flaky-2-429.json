@@ -1,0 +1,1 @@
+{"scenarioName":"flaky-issue","requiredScenarioState":"rate-limited","newScenarioState":"healthy","request":{"method":"GET","url":"/rest/api/2/issue/OPS-99"},"response":{"status":429,"headers":{"Content-Type":"application/json","Retry-After":"1"},"jsonBody":{"errorMessages":["Rate limit exceeded."],"errors":{}}}}

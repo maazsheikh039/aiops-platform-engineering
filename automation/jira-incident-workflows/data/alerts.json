@@ -1,0 +1,13 @@
+{
+  "receiver": "jira-ops",
+  "status": "firing",
+  "alerts": [
+    {"status": "firing", "fingerprint": "a1b2c3d4", "startsAt": "2024-06-03T08:00:00Z", "endsAt": "0001-01-01T00:00:00Z", "labels": {"alertname": "HighCPU", "severity": "warning", "service": "checkout", "instance": "web-01"}, "annotations": {"summary": "CPU above 90% for 10m on web-01"}},
+    {"status": "firing", "fingerprint": "b2c3d4e5", "startsAt": "2024-06-03T08:02:00Z", "endsAt": "0001-01-01T00:00:00Z", "labels": {"alertname": "DiskFull", "severity": "critical", "service": "payments", "instance": "db-01"}, "annotations": {"summary": "Root filesystem 95% full on db-01"}},
+    {"status": "firing", "fingerprint": "a1b2c3d4", "startsAt": "2024-06-03T08:15:00Z", "endsAt": "0001-01-01T00:00:00Z", "labels": {"alertname": "HighCPU", "severity": "warning", "service": "checkout", "instance": "web-01"}, "annotations": {"summary": "CPU above 90% for 25m on web-01"}},
+    {"status": "firing", "fingerprint": "c3d4e5f6", "startsAt": "2024-06-03T08:20:00Z", "endsAt": "0001-01-01T00:00:00Z", "labels": {"alertname": "PaymentLatency", "severity": "critical", "service": "payments", "instance": "api-gw"}, "annotations": {"summary": "p99 latency above 2s on /pay"}},
+    {"status": "resolved", "fingerprint": "b2c3d4e5", "startsAt": "2024-06-03T08:02:00Z", "endsAt": "2024-06-03T08:40:00Z", "labels": {"alertname": "DiskFull", "severity": "critical", "service": "payments", "instance": "db-01"}, "annotations": {"summary": "Root filesystem 95% full on db-01"}},
+    {"status": "firing", "fingerprint": "d4e5f6a7", "startsAt": "2024-06-03T08:30:00Z", "endsAt": "0001-01-01T00:00:00Z", "labels": {"alertname": "Heartbeat", "severity": "info", "service": "monitoring", "instance": "prom-01"}, "annotations": {"summary": "Watchdog heartbeat"}},
+    {"status": "resolved", "fingerprint": "e5f6a7b8", "startsAt": "2024-06-03T07:00:00Z", "endsAt": "2024-06-03T08:45:00Z", "labels": {"alertname": "NodeDown", "severity": "critical", "service": "search", "instance": "web-07"}, "annotations": {"summary": "Node web-07 unreachable"}}
+  ]
+}

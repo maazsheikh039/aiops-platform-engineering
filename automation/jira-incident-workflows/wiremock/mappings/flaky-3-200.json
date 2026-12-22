@@ -1,0 +1,1 @@
+{"scenarioName":"flaky-issue","requiredScenarioState":"healthy","request":{"method":"GET","url":"/rest/api/2/issue/OPS-99"},"response":{"status":200,"headers":{"Content-Type":"application/json"},"jsonBody":{"id":"10099","key":"OPS-99","fields":{"summary":"Flaky lookup succeeded","status":{"name":"Open"}}}}}

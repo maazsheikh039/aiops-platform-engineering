@@ -1,0 +1,1 @@
+{"request":{"method":"GET","url":"/rest/api/2/issue/OPS-DOWN"},"response":{"status":503,"headers":{"Content-Type":"application/json"},"jsonBody":{"errorMessages":["Service Unavailable"],"errors":{}}}}

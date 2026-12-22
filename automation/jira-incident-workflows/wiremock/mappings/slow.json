@@ -1,0 +1,1 @@
+{"request":{"method":"GET","url":"/rest/api/2/issue/OPS-SLOW"},"response":{"status":200,"fixedDelayMilliseconds":5000,"headers":{"Content-Type":"application/json"},"jsonBody":{"id":"10100","key":"OPS-SLOW","fields":{"summary":"too late"}}}}
