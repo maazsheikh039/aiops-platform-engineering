@@ -1,0 +1,4 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: api-pdb, namespace: payments}
+spec: {minAvailable: 2, selector: {matchLabels: {app: api}}}
