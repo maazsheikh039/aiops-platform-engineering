@@ -1,0 +1,11 @@
+.git
+.secrets
+data/
+backups/
+reports/
+scripts/
+Dockerfile*
+compose.yaml
+**/__pycache__
+**/*.pyc
+*.tar
