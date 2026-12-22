@@ -1,0 +1,5 @@
+{
+  "window": 60,
+  "last_k": 5,
+  "threshold": 0.0
+}
