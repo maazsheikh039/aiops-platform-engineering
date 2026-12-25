@@ -1,0 +1,56 @@
+{
+  "raw": {
+    "best_k_by_silhouette": 7,
+    "silhouette_k5": 0.125,
+    "ari": 0.279,
+    "homogeneity": 0.391
+  },
+  "normalised": {
+    "best_k_by_silhouette": 8,
+    "silhouette_k5": 0.151,
+    "ari": 0.441,
+    "homogeneity": 0.511
+  },
+  "topics": {
+    "0": [
+      "nfs",
+      "var",
+      "disk",
+      "failed",
+      "mount",
+      "unresponsive"
+    ],
+    "1": [
+      "waf",
+      "detected",
+      "auth",
+      "sec",
+      "alert",
+      "multiple"
+    ],
+    "2": [
+      "load",
+      "health",
+      "balancer",
+      "checks",
+      "failing",
+      "timing"
+    ],
+    "3": [
+      "ms",
+      "http",
+      "seconds",
+      "replication",
+      "lag",
+      "latency"
+    ],
+    "4": [
+      "svc",
+      "notification",
+      "loop",
+      "restarting",
+      "code",
+      "pods"
+    ]
+  }
+}

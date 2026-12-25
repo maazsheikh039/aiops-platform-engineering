@@ -1,0 +1,14 @@
+[
+  {"text": "postgres will not accept any more clients, it says too many connections", "expected": "KB-001"},
+  {"text": "no space left on device, the logging partition is at 100 percent", "expected": "KB-002"},
+  {"text": "browsers complain that the site's security certificate is out of date", "expected": "KB-003"},
+  {"text": "the container keeps restarting over and over since we changed its settings", "expected": "KB-004"},
+  {"text": "apps in k8s cannot look up hostnames and name lookups time out", "expected": "KB-005"},
+  {"text": "the jvm ran out of memory during the busiest hour", "expected": "KB-006"},
+  {"text": "thousands of failed password attempts on port 22 from one address", "expected": "KB-007"},
+  {"text": "the read copy of the database is way behind the master", "expected": "KB-008"},
+  {"text": "we are dropping packets on the link between our two sites", "expected": "KB-009"},
+  {"text": "server time is off and auth tokens are rejected as not yet valid", "expected": "KB-010"},
+  {"text": "the work queue keeps piling up because the workers are too slow", "expected": "KB-011"},
+  {"text": "nightly backups broke after the storage access keys were changed", "expected": "KB-012"}
+]

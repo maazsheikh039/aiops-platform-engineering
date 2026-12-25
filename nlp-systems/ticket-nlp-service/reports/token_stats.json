@@ -1,0 +1,12 @@
+{
+  "model": "google/bert_uncased_L-4_H-256_A-4",
+  "min": 17,
+  "p50": 31,
+  "p95": 40,
+  "p99": 43,
+  "max": 45,
+  "tokens_per_word": 2.36,
+  "unk_tokens": 0,
+  "recommended_max_length": 48,
+  "truncated_fraction": 0.0
+}

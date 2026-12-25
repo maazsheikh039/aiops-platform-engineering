@@ -1,0 +1,11 @@
+text,label
+"the postgres primary is refusing writes and the replica is lagging badly",database
+"orders table locked and queries are piling up waiting on locks",database
+"users in the branch office cannot reach anything because the vpn tunnel keeps dropping",network
+"traceroute shows huge latency at the second hop",network
+"the volume holding the logs is completely full",storage
+"nfs share keeps going stale and the files are unreadable",storage
+"after the release the checkout page throws a 500 error",application
+"the java service keeps getting oom killed",application
+"someone is hammering the login page with thousands of password guesses",security
+"antivirus quarantined a trojan on the build server",security

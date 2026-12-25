@@ -1,0 +1,14 @@
+[
+  {"id": "KB-001", "category": "database", "title": "PostgreSQL primary refused new connections because max_connections was exhausted", "resolution": "Add PgBouncer connection pooling and raise max_connections after capacity review"},
+  {"id": "KB-002", "category": "storage", "title": "Disk full on the /var/log volume caused the service to crash", "resolution": "Enable logrotate with compression and extend the log volume"},
+  {"id": "KB-003", "category": "security", "title": "TLS certificate expired on the public load balancer and clients saw handshake failures", "resolution": "Renew the certificate and automate renewal with cert-manager"},
+  {"id": "KB-004", "category": "application", "title": "Kubernetes pod stuck in CrashLoopBackOff after a bad ConfigMap change", "resolution": "Roll back the ConfigMap and add schema validation to CI"},
+  {"id": "KB-005", "category": "network", "title": "DNS resolution failures inside the cluster caused by an overloaded CoreDNS", "resolution": "Scale CoreDNS replicas and enable NodeLocal DNSCache"},
+  {"id": "KB-006", "category": "application", "title": "Java service OutOfMemoryError with heap exhausted under peak traffic", "resolution": "Fix the cache leak and right-size the JVM heap"},
+  {"id": "KB-007", "category": "security", "title": "Brute force login attempts against SSH from a single external IP", "resolution": "Block the source address and enable fail2ban"},
+  {"id": "KB-008", "category": "database", "title": "MySQL replica replication lag exceeded ten minutes", "resolution": "Enable parallel replication workers and move reporting queries off the replica"},
+  {"id": "KB-009", "category": "network", "title": "Packet loss between data centres caused by a faulty switch port", "resolution": "Replace the optic and move traffic to the redundant uplink"},
+  {"id": "KB-010", "category": "security", "title": "NTP clock drift caused token validation errors", "resolution": "Fix chrony configuration and alert on clock offset"},
+  {"id": "KB-011", "category": "application", "title": "RabbitMQ message queue backlog growing because consumers cannot keep up", "resolution": "Scale consumers horizontally and set queue length alerts"},
+  {"id": "KB-012", "category": "storage", "title": "Backup job failing because object storage credentials were rotated", "resolution": "Update the backup secret and use short-lived credentials from the vault"}
+]
