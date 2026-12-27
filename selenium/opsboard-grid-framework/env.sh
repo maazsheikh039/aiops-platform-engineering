@@ -1,0 +1,5 @@
+export LAB_HOME="$HOME/selenium2-lab"
+export GRID_URL="http://localhost:4444"
+export BASE_URL="http://opsboard:5000"
+export API_URL="http://localhost:5000"
+export PYTHONPATH="$LAB_HOME"

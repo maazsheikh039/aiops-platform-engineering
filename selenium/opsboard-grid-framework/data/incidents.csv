@@ -1,0 +1,6 @@
+case_id,title,severity,service,attach_log,expect_ok,expected_error
+valid-critical-db,Replication lag on db-02,critical,postgres,yes,true,
+valid-major-api,5xx spike on payments API,major,payments,no,true,
+valid-minor-cert,Expiring TLS cert on edge,minor,ingress,yes,true,
+missing-title,,major,payments,no,false,Title is required
+missing-service,Queue backlog growing,minor,,no,false,Service is required
