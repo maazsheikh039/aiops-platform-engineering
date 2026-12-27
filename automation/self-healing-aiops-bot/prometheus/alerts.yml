@@ -1,0 +1,10 @@
+groups:
+  - name: orders_alerts
+    rules:
+      - alert: OrdersHighErrorRate
+        expr: (sum by (instance) (rate(http_requests_total{job="orders", endpoint="/api/orders", status=~"5.."}[1m])) or sum by (instance) (rate(http_requests_total{job="orders", endpoint="/api/orders"}[1m])) * 0) / sum by (instance) (rate(http_requests_total{job="orders", endpoint="/api/orders"}[1m])) > 0.2
+        for: 30s
+        labels:
+          severity: page
+        annotations:
+          summary: "High 5xx error rate on {{ $labels.instance }}"

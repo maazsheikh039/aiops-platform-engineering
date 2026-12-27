@@ -1,0 +1,9 @@
+httpx<0.28,>=0.27
+tenacity>=8.2
+pydantic<3,>=2.7
+PyYAML>=6
+typer<0.13,>=0.12
+click<8.2,>=8.1
+docker>=7.1
+pandas<3,>=2.2
+numpy<2

@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: aiops-bot
+Version: 0.1.0
+Summary: NimbusRetail self-healing automation bot
+Requires-Python: >=3.12
+Requires-Dist: httpx<0.28,>=0.27
+Requires-Dist: tenacity>=8.2
+Requires-Dist: pydantic<3,>=2.7
+Requires-Dist: PyYAML>=6
+Requires-Dist: typer<0.13,>=0.12
+Requires-Dist: click<8.2,>=8.1
+Requires-Dist: docker>=7.1
+Requires-Dist: pandas<3,>=2.2
+Requires-Dist: numpy<2

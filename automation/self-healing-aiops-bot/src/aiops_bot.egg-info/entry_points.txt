@@ -1,0 +1,2 @@
+[console_scripts]
+aiops-bot = aiops_bot.cli:app

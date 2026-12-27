@@ -1,0 +1,22 @@
+{
+  "version": "4",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "OrdersHighErrorRate",
+        "instance": "orders-2:8000",
+        "severity": "page"
+      }
+    },
+    {
+      "status": "resolved",
+      "labels": {
+        "alertname": "OrdersHighErrorRate",
+        "instance": "orders-1:8000",
+        "severity": "page"
+      }
+    }
+  ]
+}
